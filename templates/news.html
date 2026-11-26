@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="content-title">{{ page_title }}</h1>
+    <p class="page-text text-news">{{ text }}</p>
+    <div class="context-badge">
+        Контекстная переменная <code>param</code>: <strong>{{ param }}</strong>
+    </div>
+{% endblock content %}

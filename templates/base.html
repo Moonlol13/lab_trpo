@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title|default:"Доска объявлений" }}</title>
+    {% load static %}
+    <link href="{% static 'css/styles.css' %}?v=1" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h3 class="h3">
+                <a href="{% url 'board_home' %}" class="menu-home-link">Меню</a>
+            </h3>
+            <nav class="d-flex gap-3 mark border border-2 rounded-4 menu-panel">
+                <a href="{% url 'news' %}" class="menu-btn {% if active_section == 'news' %}active{% endif %}">Новости</a>
+                <a href="{% url 'bullet' %}" class="menu-btn {% if active_section == 'bullet' %}active{% endif %}">Объявления</a>
+                <a href="{% url 'resp' %}" class="menu-btn {% if active_section == 'resp' %}active{% endif %}">Отклики</a>
+            </nav>
+        </header>
+
+        <main class="content-card">
+            {% block content %}
+                <h1 class="content-title">{{ page_title|default:"Главная страница" }}</h1>
+                <p class="page-text">Добро пожаловать! Выберите нужный раздел в панели меню выше.</p>
+                <div class="context-badge">
+                    Контекстная переменная <code>param</code>: <strong>{{ param }}</strong>
+                </div>
+            {% endblock content %}
+        </main>
+    </div>
+</body>
+</html>
